@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="tr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Döviz Takip Sistemi</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            background:#0f172a;
+            font-family:Arial, sans-serif;
+            color:white;
+            min-height:100vh;
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            justify-content:center;
+        }
+
+        h1{
+            margin-bottom:40px;
+            font-size:42px;
+        }
+
+        .container{
+            display:flex;
+            gap:30px;
+            flex-wrap:wrap;
+            justify-content:center;
+        }
+
+        .card{
+            background:#1e293b;
+            width:250px;
+            padding:30px;
+            border-radius:20px;
+            text-align:center;
+            box-shadow:0 0 20px rgba(0,0,0,0.4);
+
+            transition:0.3s;
+        }
+
+        .card:hover{
+            transform:translateY(-10px);
+        }
+
+        .title{
+            font-size:24px;
+            margin-bottom:20px;
+        }
+
+        .price{
+            font-size:38px;
+            color:#38bdf8;
+            font-weight:bold;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<h1>Döviz Takip Sistemi</h1>
+
+<div class="container">
+
+    <div class="card">
+        <div class="title">USD → TRY</div>
+        <div class="price" id="try"></div>
+    </div>
+
+    <div class="card">
+        <div class="title">USD → EUR</div>
+        <div class="price" id="eur"></div>
+    </div>
+
+    <div class="card">
+        <div class="title">USD → GBP</div>
+        <div class="price" id="gbp"></div>
+    </div>
+
+</div>
+
+<script th:inline="javascript">
+
+    let rawData = [[${data}]];
+
+    let jsonData = JSON.parse(rawData);
+
+    document.getElementById("try").innerText =
+        jsonData.rates.TRY;
+
+    document.getElementById("eur").innerText =
+        jsonData.rates.EUR;
+
+    document.getElementById("gbp").innerText =
+        jsonData.rates.GBP;
+
+</script>
+
+</body>
+</html>
