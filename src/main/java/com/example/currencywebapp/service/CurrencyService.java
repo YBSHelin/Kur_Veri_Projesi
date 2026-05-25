@@ -7,6 +7,7 @@ import org.springframework.web.client.RestTemplate;
 public class CurrencyService {
 
     public String getCurrencyData() {
+        //url'ye istek atıyoruz-api key yok-ücretsiz
         String url = "https://open.er-api.com/v6/latest/USD";
 
         RestTemplate restTemplate = new RestTemplate();
